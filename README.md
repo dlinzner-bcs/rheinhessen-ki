@@ -69,8 +69,8 @@ Ohne konfigurierte Variable wird ein Produktionsbuild erfolgreich erzeugt, das F
 
 ## 4. Einrichtung von GitHub Pages
 
-1. Unter **Settings → Pages** bei **Build and deployment** die Quelle **GitHub Actions** wählen.
-2. Sicherstellen, dass der Workflow `.github/workflows/deploy.yml` auf `main` vorhanden ist.
+1. Unter **Settings → Pages** bei **Build and deployment** die Quelle **GitHub Actions** wählen. Diese Einstellung ist verpflichtend; bei **Deploy from a branch** startet GitHub zusätzlich einen internen Jekyll-Workflow (`pages-build-deployment`), der Astro-Dateien fälschlich als Jekyll-YAML interpretiert und mit Fehlern wie `Invalid YAML front matter` scheitert. Der eigene Astro-Workflow kann dabei erfolgreich sein, obwohl dieser parallele Alt-Workflow rot bleibt.
+2. Sicherstellen, dass der Workflow `.github/workflows/deploy.yml` auf `main` vorhanden ist. Nach dem Umstellen auf **GitHub Actions** wird der interne Jekyll-Workflow nicht mehr für neue Pushes erzeugt; alte fehlgeschlagene Läufe können ignoriert werden.
 3. Den ersten Deployment-Lauf unter **Actions** abwarten oder den Workflow manuell starten.
 4. Unter **Pages** prüfen, ob die Website erfolgreich bereitgestellt wurde.
 5. GitHub Pages verwendet die offizielle Kette aus `configure-pages`, `upload-pages-artifact` und `deploy-pages`. Schreibrechte werden im Workflow auf die minimal benötigten Pages- und ID-Token-Berechtigungen begrenzt.
@@ -169,6 +169,7 @@ Deployment prüfen:
 Häufige Fehler:
 
 - **`npm ci` schlägt fehl:** `package-lock.json` muss mit `package.json` synchron sein. Lokale Pakete ggf. mit `npm install` regenerieren und die Lockdatei committen.
+- **`pages-build-deployment` meldet Jekyll-/YAML-Fehler:** Das ist ein paralleler Branch-Deployment-Fehler, nicht der Astro-Build. Unter **Settings → Pages → Build and deployment** zwingend **GitHub Actions** auswählen. Der erfolgreiche Workflow heißt `Deploy Astro site to GitHub Pages`. Danach erneut auf `main` pushen; alte fehlerhafte Jekyll-Läufe müssen nicht repariert werden.
 - **404 auf Unterseiten:** Die GitHub-Pages-Quelle muss GitHub Actions sein; keine alte Branch-Quelle parallel verwenden. Die CNAME-Datei darf nicht aus `dist/` entfernt werden.
 - **Formular meldet „noch nicht freigeschaltet“:** Die Variable heißt exakt `PUBLIC_FORMSPREE_ENDPOINT`, ist als Repository-Variable hinterlegt und der Workflow wurde nach dem Eintragen neu ausgeführt.
 - **Formspree antwortet mit 4xx:** Domainfreigabe, Formularstatus, Endpunkt-ID und Formspree-Plan prüfen. Keine Nachrichten werden von der Website fälschlich als erfolgreich dargestellt, da nur HTTP-2xx als Erfolg gilt.

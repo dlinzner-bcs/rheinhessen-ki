@@ -1,0 +1,129 @@
+---
+import BaseLayout from '../layouts/BaseLayout.astro';
+import ContactCta from '../components/ContactCta.astro';
+import { site } from '../config/site';
+
+const structuredData = {
+  '@context': 'https://schema.org',
+  '@type': 'ProfessionalService',
+  name: site.name,
+  url: site.url,
+  email: `mailto:${site.email}`,
+  slogan: site.tagline,
+  description: site.defaultDescription,
+  areaServed: {
+    '@type': 'AdministrativeArea',
+    name: site.region
+  },
+  knowsLanguage: 'de',
+  hasOfferCatalog: {
+    '@type': 'OfferCatalog',
+    name: 'KI-Beratung und Implementierung',
+    itemListElement: [
+      'Persönliche KI-Beratung',
+      'Lokale KI-Systeme',
+      'Persönliche KI-Assistenten',
+      'Automatisierung und technische Implementierung'
+    ].map((name) => ({ '@type': 'Offer', itemOffered: { '@type': 'Service', name } }))
+  }
+};
+---
+<BaseLayout title={site.name} description={site.defaultDescription} structuredData={structuredData}>
+  <section class="hero">
+    <div class="container hero__grid">
+      <div class="hero__content">
+        <p class="eyebrow">Persönliche KI-Beratung in Rheinhessen</p>
+        <h1>KI, die zu Ihrem <span>Alltag passt.</span></h1>
+        <p class="hero__lead">Ich helfe Ihnen, künstliche Intelligenz sinnvoll einzusetzen – verständlich erklärt, persönlich eingerichtet und mit einem klaren Blick auf Ihre Privatsphäre.</p>
+        <div class="hero__actions">
+          <a class="button" href="/kontakt/">Unverbindlich kennenlernen <span aria-hidden="true">↗</span></a>
+          <a class="button button--outline" href="/leistungen/">Leistungen ansehen</a>
+        </div>
+        <p class="hero__note">Für Privathaushalte in Rheinhessen und Umgebung · vor Ort oder persönlich online</p>
+      </div>
+      <div class="hero__visual" aria-hidden="true">
+        <div class="hero__frame"></div>
+        <div class="principle-card">
+          <span class="principle-card__number">01</span>
+          <p>Erst verstehen, dann sinnvoll automatisieren.</p>
+        </div>
+        <span class="floating-word">Persönlich · Praktisch · Privat</span>
+      </div>
+    </div>
+  </section>
+
+  <div class="container trust-row" aria-label="Arbeitsweise">
+    <div class="trust-item"><strong>Persönlich</strong><span>Eine feste Ansprechperson</span></div>
+    <div class="trust-item"><strong>Verständlich</strong><span>Ohne Technik-Buzzwords</span></div>
+    <div class="trust-item"><strong>Unabhängig</strong><span>Technologie nach Bedarf</span></div>
+    <div class="trust-item"><strong>Datensparsam</strong><span>Privatheit von Anfang an</span></div>
+  </div>
+
+  <section class="section" aria-labelledby="services-heading">
+    <div class="container">
+      <div class="section-heading">
+        <p class="eyebrow">Was ich für Sie tun kann</p>
+        <h2 id="services-heading">Konkrete Hilfe statt abstrakter Versprechen.</h2>
+        <p>Sie müssen kein Technikprojekt daraus machen. Gemeinsam wählen wir die passende Lösung – und richten sie so ein, dass Sie sie im Alltag wirklich nutzen können.</p>
+      </div>
+      <div class="cards cards--three">
+        <article class="card">
+          <span class="card__number">01</span>
+          <h3>KI persönlich einordnen</h3>
+          <p>Wir klären Chancen, Grenzen und Risiken. Auf Ihre Geräte, Ihre Fragen und Ihre tatsächlichen Anwendungsfälle zugeschnitten.</p>
+          <a class="text-link" href="/leistungen/#beratung">Persönliche Beratung <span aria-hidden="true">→</span></a>
+        </article>
+        <article class="card">
+          <span class="card__number">02</span>
+          <h3>Lokale Systeme einrichten</h3>
+          <p>KI, die auf Ihrer eigenen Hardware läuft: mit mehr Kontrolle über sensible Informationen und bewusst gewählten Abhängigkeiten.</p>
+          <a class="text-link" href="/lokale-ki/">Lokale KI verstehen <span aria-hidden="true">→</span></a>
+        </article>
+        <article class="card">
+          <span class="card__number">03</span>
+          <h3>Alltag automatisieren</h3>
+          <p>Individuelle Assistenten und kleine Automatisierungen für wiederkehrende Aufgaben – ohne unnötig große Systemlandschaft.</p>
+          <a class="text-link" href="/leistungen/#implementierung">Mögliche Lösungen <span aria-hidden="true">→</span></a>
+        </article>
+      </div>
+    </div>
+  </section>
+
+  <section class="section section--deep" aria-labelledby="fit-heading">
+    <div class="container split split--narrow">
+      <div>
+        <p class="eyebrow">Wie Zusammenarbeit entsteht</p>
+        <h2 id="fit-heading">Mit Ihrer Situation beginnen. Nicht mit einem Tool.</h2>
+        <p class="lead mt-2">Gute KI-Lösungen sind oft klein, gezielt und unspektakulär. Genau so sollen sie sein: verlässlich im Alltag und nachvollziehbar für Sie.</p>
+      </div>
+      <ol class="process">
+        <li class="process__item"><div><h3>Zuhören und einordnen</h3><p>Sie zeigen mir die Aufgabe. Wir besprechen, was heute funktioniert, was stört und welche Daten betroffen sind.</p></div></li>
+        <li class="process__item"><div><h3>Passende Lösung auswählen</h3><p>Cloud, lokal oder gar keine KI: Sie erhalten eine nachvollziehbare Empfehlung mit Aufwand, Nutzen und Grenzen.</p></div></li>
+        <li class="process__item"><div><h3>Einrichten und erklären</h3><p>Ich implementiere die vereinbarte Lösung, dokumentiere die wichtigen Schritte und mache Sie damit sicher handlungsfähig.</p></div></li>
+        <li class="process__item"><div><h3>Bei Bedarf weiterentwickeln</h3><p>Wir prüfen die Nutzung in der Praxis und verbessern nur dort, wo es einen echten Mehrwert schafft.</p></div></li>
+      </ol>
+    </div>
+  </section>
+
+  <section class="section" aria-labelledby="local-heading">
+    <div class="container split">
+      <div class="privacy-panel">
+        <p class="eyebrow eyebrow--light">Datenschutz ist eine Designfrage</p>
+        <h2 id="local-heading">Ihre Informationen bleiben dort, wo sie hingehören.</h2>
+        <p>Wenn eine Aufgabe sensible Inhalte betrifft, kann eine lokale oder besonders eingeschränkte Verarbeitung sinnvoll sein. Ich prüfe die Optionen transparent und erkläre, was jede Wahl praktisch bedeutet.</p>
+        <a class="button button--light" href="/lokale-ki/">Lokale KI entdecken</a>
+      </div>
+      <div>
+        <p class="eyebrow">Wann sich Beratung lohnt</p>
+        <h2>Sie möchten KI nutzen, aber nicht auf gut Glück.</h2>
+        <ul class="feature-list">
+          <li><strong>Sie starten mit KI.</strong><span>Und wünschen eine sichere, verständliche Einführung.</span></li>
+          <li><strong>Sie verarbeiten private Inhalte.</strong><span>Und möchten wissen, welche Daten wohin gelangen.</span></li>
+          <li><strong>Sie wiederholen sich täglich.</strong><span>Und suchen eine Wartungssparende Erleichterung, nicht zusätzliche Komplexität.</span></li>
+        </ul>
+      </div>
+    </div>
+  </section>
+
+  <ContactCta />
+</BaseLayout>

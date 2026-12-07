@@ -1,0 +1,150 @@
+---
+const configuredEndpoint = import.meta.env.PUBLIC_FORMSPREE_ENDPOINT?.trim();
+const endpoint = configuredEndpoint && /^https:\/\/formspree\.io\/f\/[A-Za-z0-9_-]+\/?$/.test(configuredEndpoint)
+  ? configuredEndpoint
+  : undefined;
+---
+<div class="form-card">
+  {!endpoint && (
+    <div class="config-warning" role="status">
+      <strong>Das Formular ist noch nicht freigeschaltet.</strong> Der Formspree-Endpunkt wurde bei diesem Build nicht konfiguriert. Bitte schreiben Sie direkt an <a href="mailto:service@rheinhessen-ki.de">service@rheinhessen-ki.de</a>.
+    </div>
+  )}
+  <form id="contact-form" action={endpoint} method="post" data-formspree-endpoint={endpoint} aria-describedby="form-privacy form-status">
+    <div class="form-grid form-grid--two">
+      <div class="field">
+        <label for="name">Name <span>(Pflichtfeld)</span></label>
+        <input id="name" name="name" type="text" autocomplete="name" required minlength="2" maxlength="120" aria-describedby="name-error" />
+        <span class="field-error" id="name-error" aria-live="polite"></span>
+      </div>
+      <div class="field">
+        <label for="email">E-Mail-Adresse <span>(Pflichtfeld)</span></label>
+        <input id="email" name="email" type="email" inputmode="email" autocomplete="email" required maxlength="254" aria-describedby="email-error" />
+        <span class="field-error" id="email-error" aria-live="polite"></span>
+      </div>
+    </div>
+    <div class="form-grid mt-2">
+      <div class="field">
+        <label for="subject">Betreff <span>(optional)</span></label>
+        <input id="subject" name="subject" type="text" maxlength="180" aria-describedby="subject-error" />
+        <span class="field-error" id="subject-error" aria-live="polite"></span>
+      </div>
+      <div class="field">
+        <label for="message">Nachricht <span>(Pflichtfeld)</span></label>
+        <textarea id="message" name="message" required minlength="10" maxlength="5000" aria-describedby="message-error"></textarea>
+        <span class="field-error" id="message-error" aria-live="polite"></span>
+      </div>
+    </div>
+    <label class="honeypot" for="website" aria-hidden="true">Website nicht ausfüllen</label>
+    <input class="honeypot" id="website" name="_gotcha" type="text" tabindex="-1" autocomplete="off" />
+    <p class="form-privacy" id="form-privacy">Mit dem Absenden stimmen Sie der Verarbeitung Ihrer Angaben zur Bearbeitung der Anfrage zu. Die Daten werden über Formspree übertragen. Weitere Informationen finden Sie in der <a href="/datenschutz/">Datenschutzerklärung</a>. Bitte senden Sie keine besonders sensiblen Daten.</p>
+    <div class="form-actions">
+      <button class="button" type="submit" disabled={!endpoint} data-submit-button>
+        <span data-submit-label>Nachricht senden</span>
+        <span aria-hidden="true">↗</span>
+      </button>
+    </div>
+    <p class="form-status" id="form-status" data-state="idle" role="status" aria-live="polite"></p>
+  </form>
+</div>
+
+<script>
+  const form = document.querySelector<HTMLFormElement>('#contact-form');
+
+  if (form) {
+    const endpoint = form.dataset.formspreeEndpoint;
+    const button = form.querySelector<HTMLButtonElement>('[data-submit-button]');
+    const buttonLabel = form.querySelector<HTMLElement>('[data-submit-label]');
+    const status = form.querySelector<HTMLElement>('#form-status');
+    const fields = Array.from(form.querySelectorAll<HTMLInputElement | HTMLTextAreaElement>('input:not([name="_gotcha"]), textarea'));
+
+    const messages = {
+      name: 'Bitte geben Sie Ihren Namen mit mindestens zwei Zeichen ein.',
+      email: 'Bitte geben Sie eine gültige E-Mail-Adresse ein.',
+      subject: 'Der Betreff darf höchstens 180 Zeichen lang sein.',
+      message: 'Bitte schreiben Sie eine Nachricht mit mindestens zehn Zeichen.'
+    } as const;
+
+    const syncValidity = (field: HTMLInputElement | HTMLTextAreaElement) => {
+      const key = field.name as keyof typeof messages;
+      const error = document.querySelector<HTMLElement>(`#${field.id}-error`);
+      let message = '';
+
+      if (field.validity.valueMissing) message = messages[key];
+      else if (field.validity.typeMismatch) message = messages.email;
+      else if (field.validity.tooShort) message = messages[key];
+      else if (field.validity.tooLong) message = messages[key];
+
+      field.setCustomValidity(message);
+      field.setAttribute('aria-invalid', message ? 'true' : 'false');
+      if (error) error.textContent = message;
+      return !message;
+    };
+
+    fields.forEach((field) => {
+      field.addEventListener('blur', () => syncValidity(field));
+      field.addEventListener('input', () => {
+        if (field.getAttribute('aria-invalid') === 'true') syncValidity(field);
+      });
+      field.addEventListener('invalid', (event) => {
+        event.preventDefault();
+        syncValidity(field);
+        field.focus();
+      });
+    });
+
+    form.addEventListener('submit', async (event) => {
+      event.preventDefault();
+      if (!endpoint || !button || !buttonLabel || !status) return;
+
+      const valid = fields.map(syncValidity).every(Boolean);
+      if (!valid) {
+        fields.find((field) => !field.validity.valid)?.focus();
+        status.dataset.state = 'error';
+        status.textContent = 'Bitte prüfen Sie die markierten Felder.';
+        return;
+      }
+
+      const honeypot = form.querySelector<HTMLInputElement>('[name="_gotcha"]');
+      if (honeypot?.value) {
+        form.reset();
+        status.dataset.state = 'success';
+        status.textContent = 'Vielen Dank. Ihre Nachricht wurde übermittelt.';
+        return;
+      }
+
+      button.disabled = true;
+      button.setAttribute('aria-busy', 'true');
+      buttonLabel.textContent = 'Nachricht wird gesendet …';
+      status.dataset.state = 'idle';
+      status.textContent = 'Übermittlung läuft. Bitte bleiben Sie einen Moment auf der Seite.';
+
+      try {
+        const response = await fetch(endpoint, {
+          method: 'POST',
+          body: new FormData(form),
+          headers: { Accept: 'application/json' }
+        });
+
+        if (!response.ok) throw new Error(`Formspree returned ${response.status}`);
+
+        form.reset();
+        fields.forEach((field) => {
+          field.removeAttribute('aria-invalid');
+          field.setCustomValidity('');
+          const error = document.querySelector<HTMLElement>(`#${field.id}-error`);
+          if (error) error.textContent = '';
+        });
+        status.dataset.state = 'success';
+        status.textContent = 'Vielen Dank. Ihre Nachricht wurde erfolgreich übermittelt. Ich melde mich persönlich bei Ihnen.';
+      } catch {
+        status.dataset.state = 'error';
+        status.textContent = 'Die Nachricht konnte nicht gesendet werden. Bitte versuchen Sie es erneut oder schreiben Sie an service@rheinhessen-ki.de.';
+      } finally {
+        button.disabled = false;
+        button.removeAttribute('aria-busy');
+        buttonLabel.textContent = 'Nachricht senden';
+      }
+    });
+  }
+</script>

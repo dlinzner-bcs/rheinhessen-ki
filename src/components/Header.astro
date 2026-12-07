@@ -1,0 +1,34 @@
+---
+import Logo from './Logo.astro';
+import { site } from '../config/site';
+
+const currentPath = Astro.url.pathname;
+const isActive = (href: string) => href === '/' ? currentPath === '/' : currentPath.startsWith(href);
+---
+<header class="site-header">
+  <div class="container header__inner">
+    <Logo />
+    <nav class="nav nav--desktop" aria-label="Hauptnavigation">
+      <ul>
+        {site.navigation.map((item) => (
+          <li>
+            <a href={item.href} aria-current={isActive(item.href) ? 'page' : undefined}>{item.label}</a>
+          </li>
+        ))}
+      </ul>
+    </nav>
+    <a class="button button--small header__cta" href="/kontakt/">Erstgespräch anfragen <span aria-hidden="true">↗</span></a>
+    <details class="mobile-menu">
+      <summary aria-label="Menü öffnen"><span></span><span></span><span></span></summary>
+      <nav class="nav" aria-label="Mobile Hauptnavigation">
+        <ul>
+          {site.navigation.map((item) => (
+            <li>
+              <a href={item.href} aria-current={isActive(item.href) ? 'page' : undefined}>{item.label}</a>
+            </li>
+          ))}
+        </ul>
+      </nav>
+    </details>
+  </div>
+</header>

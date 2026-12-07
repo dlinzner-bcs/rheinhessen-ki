@@ -1,0 +1,9 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1200" height="630" viewBox="0 0 1200 630">
+  <rect width="1200" height="630" fill="#f7f3e8"/>
+  <circle cx="1070" cy="110" r="270" fill="#d7ccb2" opacity=".45"/>
+  <path d="M120 180h68c74 0 116 35 116 92 0 40-21 70-58 83l73 45H203l-47-72h-36z" fill="#252722"/>
+  <circle cx="263" cy="150" r="18" fill="#b9a15d"/>
+  <text x="400" y="250" font-family="Arial, sans-serif" font-size="72" font-weight="700" fill="#252722">Rheinhessen KI</text>
+  <text x="400" y="345" font-family="Arial, sans-serif" font-size="42" fill="#575b52">KI, die zu Ihrem Alltag passt.</text>
+  <text x="120" y="540" font-family="Arial, sans-serif" font-size="27" fill="#575b52">Persönlich. Verständlich. Datenschutzorientiert.</text>
+</svg>

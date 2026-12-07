@@ -1,0 +1,67 @@
+---
+import BaseLayout from '../layouts/BaseLayout.astro';
+import { site } from '../config/site';
+---
+<BaseLayout title="Datenschutz" description="Entwurf der Datenschutzerklärung von Rheinhessen KI zu Website, GitHub Pages, Formspree, E-Mail und eingesetzten Datenverarbeitungen." noindex>
+  <section class="page-hero">
+    <div class="container page-hero__inner">
+      <p class="eyebrow">Privatsphäre</p>
+      <h1>Datenschutzerklärung</h1>
+      <p class="page-hero__lead">Vorbereiteter Entwurf. Alle eckig geklammerten Passagen sowie die tatsächlichen Verträge, Diensteinstellungen, Empfängerländer und Speicherdauern müssen vor dem Produktivbetrieb rechtlich geprüft und vervollständigt werden.</p>
+    </div>
+  </section>
+
+  <section class="section section--tight">
+    <div class="container content-width prose">
+      <div class="notice"><strong>Rechtlicher Hinweis:</strong> Diese Vorlage ersetzt keine rechtliche Prüfung. Insbesondere die Nutzung von Formspree, GitHub Pages und Zoho Mail, ein Auftragsverarbeitungsvertrag, Drittlandübermittlungen sowie Löschfristen sind anhand der tatsächlichen Konfiguration zu verifizieren.</div>
+      <p class="legal-meta">Entwurfsstand: 7. Dezember 2026</p>
+
+      <h2>1. Verantwortliche Stelle</h2>
+      <p>Verantwortlich für die Datenverarbeitung auf dieser Website ist:</p>
+      <p><strong>[Vollständiger Name / Firma und Rechtsform]</strong><br />[Ladungsfähige Anschrift]<br />E-Mail: <a href={`mailto:${site.email}`}>{site.email}</a><br />[Gegebenenfalls Telefonnummer]</p>
+      <p>[Sofern vorhanden: Kontaktdaten der bzw. des Datenschutzbeauftragten eintragen. Nicht erfinden.]</p>
+
+      <h2>2. Arten der Verarbeitung und Zwecke</h2>
+      <p>Personenbezogene Daten werden nur verarbeitet, soweit dies zum Bereitstellen dieser Website, zur sicheren technischen Auslieferung, zur Bearbeitung Ihrer Anfragen oder auf einer sonstigen wirksamen Rechtsgrundlage erforderlich ist.</p>
+      <p>Beim rein informatorischen Besuch erfolgt kein eigenes Nutzer-Tracking und werden derzeit keine Analyse- oder Marketing-Cookies eingesetzt. [Vor Veröffentlichung gegen die tatsächlich eingebundenen Dienste und Browserprüfungen verifizieren.]</p>
+
+      <h2>3. Hosting über GitHub Pages</h2>
+      <p>Diese Website wird statisch über GitHub Pages bereitgestellt. Beim Abruf verarbeitet der Hosting-Dienst technisch erforderliche Verbindungsdaten, insbesondere IP-Adresse, aufgerufene Ressource, Zeit, Browser- und Gerätedaten sowie technische Protokolldaten.</p>
+      <p><strong>Anbieter:</strong> GitHub, Inc., 88 Colin P. Kelly Jr. Street, San Francisco, CA 94107, USA; [jeweils aktuelle Unternehmens- und Vertretungsangaben prüfen]. <strong>Zweck:</strong> Auslieferung und Absicherung der Website. <strong>Rechtsgrundlage:</strong> [typischerweise berechtigtes Interesse nach Art. 6 Abs. 1 lit. f DSGVO – rechtlich und anhand der Aufrufart bestätigen]. <strong>Speicherdauer:</strong> [durch GitHub festgelegte und nach aktuellem Stand zu dokumentierende Frist].</p>
+      <p>[Prüfen und ergänzen: Informationen zur möglichen Drittlandübermittlung, Angemessenheitsbeschluss bzw. geeigneten Garantien und Einzelfallbewertung.]</p>
+
+      <h2>4. Kontaktformular und Formspree</h2>
+      <p>Wenn Sie das Kontaktformular nutzen, werden Name, E-Mail-Adresse, optional Betreff und Nachricht verarbeitet. Pflichtfelder sind entsprechend gekennzeichnet. Diese Angaben werden zur Bearbeitung Ihrer Anfrage und für Anschlussfragen benötigt.</p>
+      <p>Die Formularübermittlung erfolgt über den externen Dienst Formspree. Dabei werden die eingegebenen Daten an Formspree übertragen und anschließend an die vom Betreiber im Formspree-Dashboard eingerichtete Empfängeradresse <strong>{site.email}</strong> zugestellt.</p>
+      <p><strong>Anbieter:</strong> [Aktuelle rechtlich relevante Anbieterbezeichnung, Anschrift und Kontaktadresse von Formspree vor Veröffentlichung eintragen]. <strong>Zweck:</strong> technische Annahme, Spam-Prüfung, Zustellung und Verwaltung von Formularanfragen. <strong>Rechtsgrundlage:</strong> [Art. 6 Abs. 1 lit. b DSGVO für vorvertragliche Kommunikation oder Art. 6 Abs. 1 lit. f DSGVO – anhand des konkreten Anfragezwecks festlegen]. <strong>Speicherdauer:</strong> [tatsächliche Aufbewahrung bei Formspree und beim Verantwortlichen einschließlich Löschfristen festlegen].</p>
+      <p><strong>Vor Produktivbetrieb prüfen:</strong> Der AV-Vertrag mit Formspree muss abgeschlossen beziehungsweise auf Anwendbarkeit und DSGVO-Konformität geprüft werden. Datenschutz- und Unterauftragsverarbeiterliste, Übermittlungsland, Rechtsgrundlage für eine Drittlandübermittlung und eingesetzte Spam-Schutzmechanismen sind zu dokumentieren. Formspree darf erst aktiviert werden, wenn die reale Konfiguration mit dieser Erklärung übereinstimmt.</p>
+
+      <h2>5. E-Mail und Zoho Mail</h2>
+      <p>Die geschäftliche E-Mail-Adresse {site.email} wird über Zoho Mail betrieben. Wenn Sie eine E-Mail senden, werden Absenderangaben, Kommunikationsinhalte, Zeitpunkte und technisch erforderliche Metadaten verarbeitet, um Ihre Nachricht zu beantworten und Kommunikation zu dokumentieren.</p>
+      <p><strong>Anbieter:</strong> [Je nach Vertrag zuständige Zoho-Gesellschaft, regionale Datenresidenz und aktuelle Anschrift ergänzen]. <strong>Zweck:</strong> geschäftliche Kommunikation. <strong>Rechtsgrundlage:</strong> [Art. 6 Abs. 1 lit. b und/oder lit. f DSGVO anhand des Kommunikationszwecks rechtlich einordnen]. <strong>Speicherdauer:</strong> [Löschkonzept und gegebenenfalls handels-, steuer- oder zivilrechtliche Aufbewahrung festlegen].</p>
+      <p>[Mögliche Auftragsverarbeitung, Unterauftragsverarbeiter und Drittlandübermittlung anhand des Zoho-Vertrags und des gewählten Datenstandorts prüfen.]</p>
+
+      <h2>6. Empfänger und Übermittlungen</h2>
+      <p>Daten werden nur an eingesetzte IT- und Kommunikationsdienstleister oder andere Empfänger übermittelt, soweit dies für den jeweiligen Zweck, zur Vertragserfüllung, aufgrund gesetzlicher Pflichten oder auf anderer wirksamer Rechtsgrundlage erforderlich ist. Der tatsächliche Empfängerkreis und alle Unterauftragsverarbeiter sind vor Inbetriebnahme zu vervollständigen.</p>
+
+      <h2>7. Speicherdauer</h2>
+      <p>Personenbezogene Daten werden nur so lange gespeichert, wie es für die genannten Zwecke und gesetzliche Pflichten erforderlich ist. Anschließend werden sie gelöscht oder nach rechtlicher Prüfung gesperrt. [Konkrete Zeiträume für Serverprotokolle, Formspree, Postfach, Spam- und Sicherungskopien ergänzen.]</p>
+
+      <h2>8. Ihre Rechte</h2>
+      <p>Sie haben – soweit die gesetzlichen Voraussetzungen vorliegen – insbesondere das Recht auf Auskunft, Berichtigung, Löschung, Einschränkung der Verarbeitung, Datenübertragbarkeit und Widerspruch gegen Verarbeitungen. Eine erteilte Einwilligung können Sie mit Wirkung für die Zukunft widerrufen. Sie können sich außerdem bei einer Datenschutzaufsichtsbehörde beschweren.</p>
+      <p>[Zuständige Datenschutzaufsichtsbehörde nach Sitz und Tätigkeit des Verantwortlichen ergänzen.]</p>
+
+      <h2>9. Widerspruch und freiwillige Angaben</h2>
+      <p>Sie können der Verarbeitung Ihrer Daten aus Gründen, die sich aus Ihrer besonderen Situation ergeben, widersprechen, soweit Art. 21 DSGVO einschlägig ist. Im Kontaktformular werden nur die gekennzeichneten Pflichtfelder benötigt. Bitte übermitteln Sie keine besonders sensiblen Informationen, sofern diese für die erste Kontaktaufnahme nicht erforderlich sind.</p>
+
+      <h2>10. Datensicherheit</h2>
+      <p>Die Website wird verschlüsselt über HTTPS ausgeliefert. Unbefugte Zugriffe und Verlust von Daten sollen durch den Einsatz angemessener technischer und organisatorischer Maßnahmen verhindert werden. [Tatsächliche interne Maßnahmen, Backup- und Zugriffsverfahren dokumentieren.]</p>
+
+      <h2>11. Cookies, Schriftarten und Tracking</h2>
+      <p>Die Website verwendet systemseitige Schriftarten, keine eingebetteten externen Webfonts und setzt standardmäßig keine Tracking- oder Marketingwerkzeuge ein. Technisch notwendige Speichertechniken werden nicht zu Analysezwecken eingesetzt. [Bei späteren Integrationen diese Erklärung, ggf. Einwilligungsmanagement und Dokumentation anpassen.]</p>
+
+      <h2>12. Änderungen</h2>
+      <p>Diese Datenschutzerklärung muss angepasst werden, wenn sich Website, eingesetzte Dienste oder Rechtslage ändern. Maßgeblich ist die jeweils veröffentlichte Fassung.</p>
+    </div>
+  </section>
+</BaseLayout>

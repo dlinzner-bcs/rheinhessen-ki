@@ -1,0 +1,25 @@
+---
+interface Props {
+  eyebrow?: string;
+  heading?: string;
+  text?: string;
+}
+
+const {
+  eyebrow = 'Der nächste sinnvolle Schritt',
+  heading = 'Lassen Sie uns über Ihren Alltag sprechen.',
+  text = 'In einem unverbindlichen Erstgespräch klären wir, wo KI wirklich hilft – und wo bewusst nicht.'
+} = Astro.props;
+---
+<section class="cta-section" aria-labelledby="cta-heading">
+  <div class="container cta-card">
+    <div>
+      <p class="eyebrow eyebrow--light">{eyebrow}</p>
+      <h2 id="cta-heading">{heading}</h2>
+    </div>
+    <div>
+      <p>{text}</p>
+      <a class="button button--light" href="/kontakt/">Gespräch anfragen <span aria-hidden="true">↗</span></a>
+    </div>
+  </div>
+</section>

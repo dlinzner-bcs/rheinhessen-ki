@@ -1,0 +1,33 @@
+---
+import Logo from './Logo.astro';
+import { site } from '../config/site';
+
+const year = new Date().getFullYear();
+---
+<footer class="site-footer">
+  <div class="container footer__top">
+    <div class="footer__brand">
+      <Logo compact />
+      <p>KI verständlich machen. Passend einrichten. Sicher betreiben.</p>
+    </div>
+    <div>
+      <h2>Navigation</h2>
+      <ul class="footer__links">
+        {site.navigation.map((item) => <li><a href={item.href}>{item.label}</a></li>)}
+      </ul>
+    </div>
+    <div>
+      <h2>Kontakt</h2>
+      <address>
+        <span>{site.region}</span>
+        <a href={`mailto:${site.email}`}>{site.email}</a>
+      </address>
+    </div>
+  </div>
+  <div class="container footer__bottom">
+    <p>© {year} {site.name}</p>
+    <ul>
+      {site.footerLinks.map((item) => <li><a href={item.href}>{item.label}</a></li>)}
+    </ul>
+  </div>
+</footer>

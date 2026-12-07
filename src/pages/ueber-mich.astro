@@ -1,0 +1,57 @@
+---
+import BaseLayout from '../layouts/BaseLayout.astro';
+import ContactCta from '../components/ContactCta.astro';
+---
+<BaseLayout title="Über mich" description="Persönliche KI-Beratung durch einen promovierten Physiker und Data Scientist mit Erfahrung in Machine Learning und Computer Vision.">
+  <section class="page-hero">
+    <div class="container page-hero__inner">
+      <p class="eyebrow">Über mich</p>
+      <h1>Wissenschaftlicher Hintergrund. Verständliche Beratung.</h1>
+      <p class="page-hero__lead">Ich verbinde einen technisch fundierten Blick mit dem Anspruch, Lösungen so zu erklären und einzurichten, dass sie im persönlichen Alltag wirklich funktionieren.</p>
+    </div>
+  </section>
+
+  <section class="section" aria-labelledby="profile-heading">
+    <div class="container profile-intro">
+      <div class="profile-mark" aria-hidden="true">
+        <div>
+          <div class="profile-mark__initials">R·KI</div>
+          <p class="profile-mark__caption">Physik · Data Science · Angewandte KI</p>
+        </div>
+      </div>
+      <div>
+        <p class="eyebrow">Der Mensch hinter Rheinhessen KI</p>
+        <h2 id="profile-heading">Technik ist erst dann gut, wenn sie für Sie verständlich wird.</h2>
+        <p class="lead mt-2">Ich bin promovierter Physiker und Data Scientist mit viel Erfahrung in Künstlicher Intelligenz und Bildverarbeitung. Meine Stärke liegt darin, komplexe technische Zusammenhänge in tragfähige, alltagstaugliche Lösungen zu übersetzen.</p>
+        <p class="muted mt-2">Rheinhessen KI steht deshalb nicht für möglichst viele KI-Werkzeuge, sondern für eine persönliche, unabhängige und datenschutzorientierte Begleitung – von der Einordnung bis zur konkreten Einrichtung.</p>
+      </div>
+    </div>
+  </section>
+
+  <section class="section section--deep" aria-labelledby="approach-heading">
+    <div class="container split">
+      <div>
+        <p class="eyebrow">Was Sie erwarten können</p>
+        <h2 id="approach-heading">Klarheit statt Demonstrationsschau.</h2>
+        <p class="lead mt-2">Sie erhalten keine vorgefertigte Präsentation mit den neuesten Schlagworten, sondern Antworten auf Ihre konkreten Fragen.</p>
+      </div>
+      <ul class="timeline">
+        <li><strong>Ehrliche Einordnung</strong><span>Ich zeige auch Grenzen, Unsicherheiten und Situationen, in denen eine Nicht-KI-Lösung besser ist.</span></li>
+        <li><strong>Wissenschaftliche Sorgfalt</strong><span>Ergebnisse werden als Annahmen und Wahrscheinlichkeiten betrachtet, nicht als magische Wahrheit.</span></li>
+        <li><strong>Praxisnahe Umsetzung</strong><span>Eine Lösung zählt erst dann, wenn Bedienung, Pflege und Fallback im Alltag geklärt sind.</span></li>
+        <li><strong>Respekt vor Ihren Daten</strong><span>Datenminimierung, kontrollierbare Zugriffe und verständliche Einwilligungs- oder Verarbeitungsfragen gehören von Beginn an dazu.</span></li>
+      </ul>
+    </div>
+  </section>
+
+  <section class="section section--white" aria-labelledby="values-heading">
+    <div class="container content-width">
+      <p class="eyebrow">Arbeitsprinzip</p>
+      <h2 id="values-heading">Persönlich ansprechbar. Technisch gründlich. Bewusst bodenständig.</h2>
+      <div class="quote-line mt-3">Die beste Lösung ist nicht die mit den meisten Funktionen, sondern die, die Sie sicher verstehen und verlässlich nutzen können.</div>
+      <a class="text-link mt-3" href="/kontakt/">Lernen wir uns kennen <span aria-hidden="true">→</span></a>
+    </div>
+  </section>
+
+  <ContactCta eyebrow="Ein persönliches Gespräch" heading="Erzählen Sie mir, wobei KI Sie unterstützen soll." text="Ich höre zu, stelle die technischen Fragen, die nötig sind, und gebe Ihnen eine verständliche erste Einschätzung." />
+</BaseLayout>

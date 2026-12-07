@@ -1,0 +1,30 @@
+---
+import BaseLayout from '../layouts/BaseLayout.astro';
+import ContactForm from '../components/ContactForm.astro';
+import { site } from '../config/site';
+---
+<BaseLayout title="Kontakt" description="Kontaktieren Sie Rheinhessen KI für persönliche KI-Beratung, lokale KI-Systeme oder ein unverbindliches Erstgespräch.">
+  <section class="page-hero">
+    <div class="container page-hero__inner">
+      <p class="eyebrow">Kontakt</p>
+      <h1>Wobei darf ich Ihnen helfen?</h1>
+      <p class="page-hero__lead">Beschreiben Sie kurz, was Sie vorhaben oder welche Fragen Sie haben. Wir finden gemeinsam einen sinnvollen nächsten Schritt.</p>
+    </div>
+  </section>
+
+  <section class="section section--white" aria-labelledby="contact-heading">
+    <div class="container contact-layout">
+      <aside class="contact-aside">
+        <p class="eyebrow">Persönlich und unverbindlich</p>
+        <h2 id="contact-heading">Ein gutes Gespräch beginnt mit Ihrer Situation.</h2>
+        <p class="lead mt-2">Ein paar Sätze genügen. Bitte nennen Sie Geräte, Anbieter oder sensible Details nur, soweit sie für die erste Einschätzung nötig sind.</p>
+        <dl class="contact-details">
+          <div><dt>E-Mail</dt><dd><a href={`mailto:${site.email}`}>{site.email}</a></dd></div>
+          <div><dt>Region</dt><dd>{site.region}</dd></div>
+          <div><dt>Form</dt><dd>Persönlich vor Ort oder im Video-/Telefongespräch nach Absprache</dd></div>
+        </dl>
+      </aside>
+      <ContactForm />
+    </div>
+  </section>
+</BaseLayout>

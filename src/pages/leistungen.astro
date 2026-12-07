@@ -1,0 +1,74 @@
+---
+import BaseLayout from '../layouts/BaseLayout.astro';
+import ContactCta from '../components/ContactCta.astro';
+---
+<BaseLayout title="Leistungen" description="Persönliche KI-Beratung, Einrichtung lokaler KI, persönliche Assistenten und maßgeschneiderte Automatisierung in Rheinhessen.">
+  <section class="page-hero">
+    <div class="container page-hero__inner">
+      <p class="eyebrow">Leistungen</p>
+      <h1>Technologie passend zu Ihrem Alltag.</h1>
+      <p class="page-hero__lead">Von der ersten Orientierung bis zur funktionierenden Lösung: persönlich erklärt, gezielt umgesetzt und auf Ihren tatsächlichen Nutzen ausgerichtet.</p>
+    </div>
+  </section>
+
+  <section class="section" id="beratung" aria-labelledby="beratung-heading">
+    <div class="container split">
+      <div>
+        <p class="eyebrow">01 · Beratung</p>
+        <h2 id="beratung-heading">Sicher entscheiden, bevor Sie investieren.</h2>
+      </div>
+      <div>
+        <p class="lead">Ich übersetze Möglichkeiten und Einschränkungen in klare Entscheidungen. Ohne Verkaufsdruck und ohne die Annahme, dass KI für jede Aufgabe die richtige Antwort ist.</p>
+        <ul class="feature-list">
+          <li><strong>Individuelle KI-Sprechstunde</strong><span>Ihre Fragen, Beispiele und Sorgen stehen im Mittelpunkt.</span></li>
+          <li><strong>Werkzeuge einordnen</strong><span>Vergleich von Cloud-Diensten, offenen Modellen und lokalen Varianten.</span></li>
+          <li><strong>Datenschutz und Grenzen</strong><span>Welche Informationen verarbeitet werden und wo sie verbleiben.</span></li>
+          <li><strong>Umsetzungsplan</strong><span>Priorisierte nächste Schritte mit realistischem Aufwand.</span></li>
+        </ul>
+      </div>
+    </div>
+  </section>
+
+  <section class="section section--deep" id="einrichtung" aria-labelledby="einrichtung-heading">
+    <div class="container">
+      <div class="section-heading">
+        <p class="eyebrow">02 · Einrichtung</p>
+        <h2 id="einrichtung-heading">Aus vorhandenen Geräten und guten Ideen ein verlässliches System.</h2>
+        <p>Ich richte die vereinbarte Lösung ein, sichere sie sinnvoll ab und dokumentiere die Punkte, die Sie für den Betrieb benötigen.</p>
+      </div>
+      <div class="cards">
+        <article class="card"><span class="card__number">A</span><h3>Lokale KI-Systeme</h3><p>Auswahl und Einrichtung kompatibler Modelle, Oberflächen und Abläufe. Dabei prüfe ich vorhandene Hardware, Leistungsbedarf und tatsächliche Einsatzgrenzen.</p></article>
+        <article class="card"><span class="card__number">B</span><h3>Persönliche Assistenten</h3><p>Eine auf Ihre Aufgaben zugeschnittene Oberfläche mit verständlichen Anweisungen, passenden Zugriffsrechten und bewusst begrenzten Informationsquellen.</p></article>
+        <article class="card"><span class="card__number">C</span><h3>Sichere Grundkonfiguration</h3><p>Kontrollierte Freigaben, klare Datenflüsse, Updates und Backups – abgestimmt auf das Risiko und die Größe der Lösung.</p></article>
+        <article class="card"><span class="card__number">D</span><h3>Praktische Einführung</h3><p>Persönliche Anleitung mit Ihren echten Beispielen, damit aus einer Installation keine ungenutzte Abkürzung wird.</p></article>
+      </div>
+    </div>
+  </section>
+
+  <section class="section" id="implementierung" aria-labelledby="implementierung-heading">
+    <div class="container split split--narrow">
+      <div>
+        <p class="eyebrow">03 · Implementierung</p>
+        <h2 id="implementierung-heading">Kleine Automatisierungen mit großem Entlastungseffekt.</h2>
+        <p class="lead mt-2">Individuell entwickelt, wenn Standardwerkzeuge an Ihre Privatsphäre, Geräte oder Arbeitsweise nicht gut genug angepasst sind.</p>
+      </div>
+      <ol class="process">
+        <li class="process__item"><div><h3>Wiederkehrende Texte</h3><p>Entwürfe und strukturierte Zusammenfassungen mit festgelegten Qualitäts- und Freigabeschritten.</p></div></li>
+        <li class="process__item"><div><h3>Dokumente nutzbar machen</h3><p>Gezielte Suche und Frage-Antwort-Prozesse auf ausgewählten eigenen Dokumenten.</p></div></li>
+        <li class="process__item"><div><h3>Medien und Bilder verstehen</h3><p>Automatisierung ausgewählter Bild- oder Dokumentaufgaben auf Basis technisch belastbarer Verfahren.</p></div></li>
+        <li class="process__item"><div><h3>Systeme verbinden</h3><p>Übergaben zwischen vorhandenen Anwendungen reduzieren, wo es sinnvoll und nachvollziehbar ist.</p></div></li>
+      </ol>
+    </div>
+  </section>
+
+  <section class="section section--white" aria-labelledby="scope-heading">
+    <div class="container content-width">
+      <p class="eyebrow">Keine KI um jeden Preis</p>
+      <h2 id="scope-heading">Manche Aufgaben brauchen keine künstliche Intelligenz.</h2>
+      <p class="lead mt-2">Eine einfache Automatisierung ist oft günstiger, stabiler und besser zu kontrollieren als ein Sprachmodell. Ich empfehle nur den Teil, der Ihre Aufgabe tatsächlich verbessert.</p>
+      <div class="quote-line mt-3">„Erst der konkrete Nutzen. Dann die Technik. Nicht umgekehrt.“</div>
+    </div>
+  </section>
+
+  <ContactCta heading="Was möchten Sie leichter, sicherer oder klarer machen?" text="Schildern Sie kurz Ihre Situation. Ich gebe Ihnen eine ehrliche Einschätzung, welches Vorgehen sinnvoll sein kann." />
+</BaseLayout>

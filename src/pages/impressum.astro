@@ -1,0 +1,48 @@
+---
+import BaseLayout from '../layouts/BaseLayout.astro';
+import { site } from '../config/site';
+---
+<BaseLayout title="Impressum" description="Impressum und gesetzliche Anbieterinformationen von Rheinhessen KI – vorbereiteter Entwurf zur rechtlichen Vervollständigung." noindex>
+  <section class="page-hero">
+    <div class="container page-hero__inner">
+      <p class="eyebrow">Rechtliche Angaben</p>
+      <h1>Impressum</h1>
+      <p class="page-hero__lead">Vorbereiteter Entwurf. Die mit eckigen Klammern gekennzeichneten Angaben müssen vor Veröffentlichung rechtlich geprüft und vom Anbieter vervollständigt werden.</p>
+    </div>
+  </section>
+  <section class="section section--tight">
+    <div class="container content-width prose">
+      <div class="notice">
+        <strong>Vor Produktivbetrieb zwingend vervollständigen.</strong> Die fehlenden Namen, Rechtsform-, Anschrift- und gegebenenfalls Register-, Umsatzsteuer- und Aufsichtsangaben können nicht erfunden werden. Lassen Sie das Impressum anhand der tatsächlichen geschäftlichen Situation rechtlich prüfen.
+      </div>
+
+      <p class="legal-meta">Stand: 7. Dezember 2026</p>
+      <h2>Angaben gemäß § 5 DDG</h2>
+      <p><strong>Diensteanbieter:</strong> [Vollständiger Vor- und Nachname beziehungsweise Firma und Rechtsform des Betreibers]</p>
+      <p><strong>Geschäftsbezeichnung:</strong> Rheinhessen KI</p>
+      <p><strong>Anschrift:</strong> [Ladungsfähige Anschrift – darf aus rechtlichen Gründen nicht als Platzhalter live bleiben]</p>
+      <p><strong>Kontakt:</strong><br />E-Mail: <a href={`mailto:${site.email}`}>{site.email}</a><br />Telefon: [Nur sofern geschäftlich genutzt und rechtlich zu nennen]</p>
+
+      <h2>Vertretung und zusätzliche Pflichtangaben</h2>
+      <p>[Vertretungsberechtigte Person(en), Registernummer und Registergericht sowie Umsatzsteuer-ID nur eintragen, soweit jeweils vorhanden und erforderlich.]</p>
+
+      <h2>Verantwortlich für journalistisch-redaktionelle Inhalte</h2>
+      <p>[Name und Anschrift ergänzen oder den Abschnitt entfernen, sofern die Website keine solchen Inhalte enthält und keine Pflicht zur Benennung besteht – rechtlich prüfen.]</p>
+
+      <h2>Verbraucherstreitbeilegung / Universalschlichtungsstelle</h2>
+      <p>[Rechtlich prüfen, ob und in welcher Form Hinweise zur Verbraucherschlichtung erforderlich sind. Keine unzutreffende Teilnahme- oder Nichtteilnahmeaussage verwenden.]</p>
+
+      <h2>Haftung für Inhalte</h2>
+      <p>Die Inhalte dieser Website werden mit der gebotenen Sorgfalt erstellt. Eine Haftung für Richtigkeit, Vollständigkeit und Aktualität wird im gesetzlich zulässigen Umfang nach den allgemeinen gesetzlichen Vorschriften beurteilt. Konkrete Haftungszusagen werden hier nicht vorausgesetzt.</p>
+
+      <h2>Haftung für Links</h2>
+      <p>Diese Website kann Links zu externen Websites Dritter enthalten. Für deren Inhalte ist stets der jeweilige Anbieter oder Betreiber verantwortlich. Bei Bekanntwerden konkreter Rechtsverletzungen werden entsprechende Links nach Prüfung entfernt.</p>
+
+      <h2>Urheberrecht</h2>
+      <p>Die durch den Websitebetreiber erstellten Inhalte und Werke unterliegen dem deutschen Urheberrecht. Vervielfältigung, Bearbeitung oder öffentliche Wiedergabe außerhalb der Grenzen des Urheberrechts bedürfen der Zustimmung des jeweiligen Rechteinhabers.</p>
+
+      <h2>Weitere Hinweise</h2>
+      <p>Dieses Muster ersetzt keine Rechtsberatung. Pflichtangaben, Branche, Rechtsform, etwaige Genehmigungen, Versicherungen und der Umfang des Webangebots sind im Einzelfall zu prüfen.</p>
+    </div>
+  </section>
+</BaseLayout>

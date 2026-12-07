@@ -1,0 +1,71 @@
+---
+import BaseLayout from '../layouts/BaseLayout.astro';
+import ContactCta from '../components/ContactCta.astro';
+---
+<BaseLayout title="Lokale KI und Datenschutz" description="Lokale KI für private Anwendungen: Modelle auf eigener Hardware, kontrollierbare Datenflüsse und realistische Grenzen für Privathaushalte.">
+  <section class="page-hero">
+    <div class="container page-hero__inner">
+      <p class="eyebrow">Lokale KI</p>
+      <h1>Mehr Kontrolle beginnt mit einem klaren Datenfluss.</h1>
+      <p class="page-hero__lead">Lokale KI kann sensible Inhalte auf Ihren eigenen Geräten verarbeiten. Sie ist kein Automatismus für Sicherheit – aber eine wirkungsvolle technische Option, wenn sie passend geplant wird.</p>
+    </div>
+  </section>
+
+  <section class="section" aria-labelledby="meaning-heading">
+    <div class="container split">
+      <div>
+        <p class="eyebrow">Was „lokal“ bedeutet</p>
+        <h2 id="meaning-heading">Das Modell läuft bei Ihnen – nicht bei jedem Anbieter.</h2>
+      </div>
+      <div>
+        <p class="lead">Eingaben und Modelle werden auf eigener oder bewusst ausgewählter Hardware ausgeführt. Dadurch können externe Übertragungen vermieden oder auf klar definierte Funktionen begrenzt werden.</p>
+        <p class="muted mt-2">Entscheidend bleibt die Gesamtkonfiguration: Ein lokales Modell schützt zum Beispiel nicht automatisch vor unsicheren Netzwerkfreigaben, ungeschützten Backups oder schadhaften Zusatzkomponenten.</p>
+      </div>
+    </div>
+  </section>
+
+  <section class="section section--deep" aria-labelledby="reasons-heading">
+    <div class="container">
+      <div class="section-heading">
+        <p class="eyebrow">Typische Beweggründe</p>
+        <h2 id="reasons-heading">Warum lokale Verarbeitung sinnvoll sein kann.</h2>
+      </div>
+      <div class="cards cards--three">
+        <article class="card"><h3>Kontrollierbare Datenwege</h3><p>Sie bestimmen, welche Dateien verfügbar sind, welche Dienste erreichbar bleiben und was das System speichern darf.</p></article>
+        <article class="card"><h3>Nutzung ohne Dauergebühr</h3><p>Je nach vorhandener Hardware können laufende Modellkosten entfallen. Dafür tragen Sie Wartung, Updates und Stromverbrauch selbst.</p></article>
+        <article class="card"><h3>Unabhängiger Betrieb</h3><p>Wichtige Funktionen können auch ohne permanente Internetverbindung arbeiten – sofern Software und Inhalte dafür vorbereitet sind.</p></article>
+      </div>
+    </div>
+  </section>
+
+  <section class="section" aria-labelledby="limits-heading">
+    <div class="container split split--narrow">
+      <div>
+        <p class="eyebrow">Realistische Grenzen</p>
+        <h2 id="limits-heading">Lokal heißt nicht grenzenlos.</h2>
+      </div>
+      <ul class="feature-list">
+        <li><strong>Die Hardware setzt den Rahmen.</strong><span>Größe, Geschwindigkeit und Genauigkeit des Modells hängen von Arbeitsspeicher, Grafikleistung und Stromverbrauch ab.</span></li>
+        <li><strong>Qualität muss geprüft werden.</strong><span>Kleinere lokale Modelle können bei komplexen Aufgaben schwächer oder fehleranfälliger sein als große Cloud-Modelle.</span></li>
+        <li><strong>Sicherheit bleibt Betriebsarbeit.</strong><span>Updates, Backups, Zugriffsrechte und sichere Netzkonfiguration müssen regelmäßig gepflegt werden.</span></li>
+        <li><strong>Rechtssicherheit entsteht nicht allein technisch.</strong><span>Zweck, Rechtsgrundlage, Betroffenenrechte und Verträge müssen weiterhin passend beurteilt werden.</span></li>
+      </ul>
+    </div>
+  </section>
+
+  <section class="section section--white" aria-labelledby="decision-heading">
+    <div class="container">
+      <div class="section-heading">
+        <p class="eyebrow">Die richtige Architektur</p>
+        <h2 id="decision-heading">Drei Wege – bewusst entschieden.</h2>
+      </div>
+      <div class="cards cards--three">
+        <article class="card card--plain"><span class="card__number">01</span><h3>Cloud</h3><p>Hohe Leistungsfähigkeit und einfache Nutzung. Sinnvoll, wenn Dienst, Vertrag, Einstellungen und Dateneingaben zur Aufgabe passen.</p></article>
+        <article class="card card--plain"><span class="card__number">02</span><h3>Hybrid</h3><p>Lokale Vorverarbeitung oder sensible Teile bleiben vor Ort. Externe Funktionen werden gezielt und nachvollziehbar eingesetzt.</p></article>
+        <article class="card card--plain"><span class="card__number">03</span><h3>Vollständig lokal</h3><p>Maximale Kontrolle über die Ausführung, verbunden mit eigener Verantwortung für Geräte, Pflege und Leistungsgrenzen.</p></article>
+      </div>
+    </div>
+  </section>
+
+  <ContactCta eyebrow="Ihre Daten, Ihre Entscheidung" heading="Ist lokale KI für Ihr Vorhaben wirklich passend?" text="Ich prüfe vorhandene Geräte, gewünschte Funktionen und Datensensibilität – und empfehle auch einen einfacheren Weg, wenn er besser ist." />
+</BaseLayout>
